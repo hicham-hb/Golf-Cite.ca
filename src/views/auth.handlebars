@@ -1,0 +1,33 @@
+<section class="authHero">
+  <div class="authHero__inner">
+
+    
+    <div class="authHero__copy">
+      <h1 class="authHero__title">
+        Connexion<br />
+        <span>Administrateur</span>
+      </h1>
+
+      <p class="authHero__lead">
+        Accédez à l’espace d’administration pour gérer les tournois et les utilisateurs.
+      </p>
+    </div>
+
+    <!-- Carte login -->
+    <div class="authHero__card">
+      {{#if error}}<p class="error authMsg">{{error}}</p>{{/if}}
+
+      <form method="post" action="/auth/login" class="form authForm">
+        <input name="courriel" type="email" placeholder="Courriel" required />
+        <input name="motdepasse" type="password" placeholder="Mot de passe" required />
+
+        <button type="submit" class="btnGreen btnWide">Se connecter</button>
+      </form>
+
+      <p class="authHint">
+        
+      </p>
+    </div>
+
+  </div>
+</section>

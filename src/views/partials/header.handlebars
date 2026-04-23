@@ -1,0 +1,26 @@
+<header class="siteHeader">
+  <div class="container headerRow">
+    <img class="logo" src="/images/logo-gf.png" alt="logo">
+
+    <nav class="nav">
+      <a href="/">Accueil</a>
+      <a href="/inscription">Employé/Retraité</a>
+      <a href="/partenaire">Partenaire</a>
+      <a href="/apropos">À propos</a>
+
+      {{#if user}}
+        {{#if (isAdmin user.role)}}
+          <a href="/admin/dashboard" class="btnLink">Dashboard Admin</a>
+        {{/if}}
+
+        <span class="chip">Connecté: {{user.role}}</span>
+
+        <form method="post" action="/auth/logout" class="inline">
+          <button type="submit" class="logoutBtn">Déconnexion</button>
+        </form>
+      {{else}}
+        <a class="btnLink" href="/auth">Admin</a>
+      {{/if}}
+    </nav>
+  </div>
+</header>

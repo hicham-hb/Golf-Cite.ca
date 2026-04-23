@@ -1,0 +1,41 @@
+<div class="admin-commandites-list">
+  {{#each typesCommandites}}
+    <div class="admin-commandite-item">
+      <div class="admin-commandite-item__row">
+        <span class="admin-commandite-item__label">Tournoi</span>
+        <span class="admin-commandite-item__value">{{this.tournoiNom}}</span>
+      </div>
+
+      <div class="admin-commandite-item__row">
+        <span class="admin-commandite-item__label">Type</span>
+        <span class="admin-commandite-item__value">{{this.nom}}</span>
+      </div>
+
+      <div class="admin-commandite-item__row">
+        <span class="admin-commandite-item__label">Montant</span>
+        <span class="admin-commandite-item__value">{{this.prix}} $</span>
+      </div>
+
+      <div class="admin-commandite-item__row">
+        <span class="admin-commandite-item__label">Places</span>
+        <span class="admin-commandite-item__value">{{this.nbPlaces}}</span>
+      </div>
+
+      <div class="admin-commandite-item__row">
+        <span class="admin-commandite-item__label">Limite</span>
+        <span class="admin-commandite-item__value">{{this.maxCommandites}}</span>
+      </div>
+
+      <div class="admin-commandite-item__actions">
+        <form
+          method="POST"
+          action="/admin/commandites/types/{{this.id}}/delete"
+        >
+          <button type="submit" class="btn-danger btn-small">
+            Supprimer
+          </button>
+        </form>
+      </div>
+    </div>
+  {{/each}}
+</div>

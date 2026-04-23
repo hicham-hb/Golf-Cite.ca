@@ -1,0 +1,365 @@
+/* section admin */
+.adminBox {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* grille admin */
+.adminGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+/* cartes admin */
+.cardInner {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* formulaires principaux dans admin seulement */
+.cardInner > form,
+.cardInner > .form {
+  width: 100%;
+}
+
+.cardInner input,
+.cardInner select,
+.cardInner textarea,
+.cardInner button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* responsive admin */
+@media (max-width: 900px) {
+  .adminGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* messages tournoi */
+#tournoiOkBox,
+#tournoiErrorBox {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 2px 0;
+}
+
+/* section tournois */
+.tournois-section {
+  background: #eef0ee;
+  padding: 80px 20px 60px;
+}
+
+/* titre tournois */
+.tournois-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* grille des cartes */
+#tournoisList.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 28px;
+  margin-top: 35px;
+}
+
+/* responsive tablette */
+@media (max-width: 1000px) {
+  #tournoisList.grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* responsive mobile */
+@media (max-width: 650px) {
+  #tournoisList.grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tournois-section {
+    padding: 40px 14px;
+  }
+}
+
+/* carte tournoi */
+.tournoi-card {
+  border-radius: 6px;
+  padding: 32px 26px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.10);
+  transition: 0.2s;
+}
+
+/* effet hover */
+.tournoi-card:hover {
+  transform: translateY(-4px);
+}
+
+/* titre carte */
+.tournoi-card h3 {
+  font-size: 44px;
+  margin-bottom: 16px;
+}
+
+/* texte carte */
+.tournoi-card .row {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* badge */
+.badge {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* badge inscriptions */
+.inscription-badge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+/* style statut */
+.status-open,
+.status-closed {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ouvert */
+.status-open {
+  color: #04f63c;
+  background: #e5f7e9;
+}
+
+/* fermé */
+.status-closed {
+  color: #f9041c;
+  background: #fae8ea;
+}
+
+.admin-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #e6f9ec;
+  color: #00a63e;
+}
+
+.user-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #ffe6e6;
+  color: #e07211;
+}
+
+/* actions admin */
+.adminActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+/* boutons admin */
+.adminActions button {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+/* bouton supprimer */
+.adminActions .btn-danger {
+  background: #f34b4b;
+}
+
+/* couleurs cartes */
+.bg-fairway { background: #1f6f3f; }
+.bg-forest  { background: #123d27; }
+.bg-pine    { background: #0f2f22; }
+.bg-olive   { background: #4f6f2a; }
+.bg-lake    { background: #1f5b6e; }
+.bg-sand    { background: #8b6a3e; }
+
+/* tableau scroll */
+.teamsTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* carte équipe */
+.teamMembersCard {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+/* tableau */
+.usersTable {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+/* cellules */
+.usersTable th,
+.usersTable td {
+  padding: 8px;
+  border-bottom: 1px solid #e8e8e8;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* select déplacement */
+.moveMemberForm select {
+  min-width: 170px;
+}
+
+/* formulaires inline */
+.inline {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* petits boutons */
+.btnSmall,
+.btn-small,
+.btn-danger {
+  white-space: nowrap;
+}
+
+.emailLink {
+  color: #fff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.emailLink:hover {
+  color: #ffd700;
+}
+
+/* message info */
+.notice--info {
+  background: rgba(20, 93, 51, 0.10);
+  color: #145d33;
+}
+
+/* ===== Actions dans les tableaux ===== */
+.tableActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.tableActions form {
+  width: auto !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.tableActions .btnSmall,
+.tableActions .btn-small,
+.tableActions .btn-danger {
+  width: auto !important;
+  min-width: auto !important;
+  white-space: nowrap;
+}
+
+.usersTable td:last-child {
+  white-space: nowrap;
+}
+
+/* mobile */
+@media (max-width: 650px) {
+  .tournoi-card {
+    padding: 22px 16px;
+  }
+
+  .tournoi-card h3 {
+    font-size: 30px;
+  }
+
+  .usersTable {
+    min-width: 620px;
+  }
+
+  .usersTable th,
+  .usersTable td {
+    font-size: 13px;
+  }
+
+  /* comportement général mobile pour formulaires inline */
+  .inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inline .btnSmall,
+  .inline .btn-small,
+  .inline .btn-danger {
+    width: 100%;
+  }
+
+  /* correction spécifique tableaux admin */
+  .usersTable td .inline,
+  .tableActions,
+  .tableActions form {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+  }
+
+  .usersTable td .inline .btnSmall,
+  .usersTable td .inline .btn-small,
+  .usersTable td .inline .btn-danger,
+  .tableActions .btnSmall,
+  .tableActions .btn-small,
+  .tableActions .btn-danger {
+    width: auto !important;
+    min-width: auto !important;
+    white-space: nowrap;
+  }
+
+  .adminBox {
+    padding: 12px;
+  }
+
+  .cardInner {
+    padding: 12px;
+  }
+}

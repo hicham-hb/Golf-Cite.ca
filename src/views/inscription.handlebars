@@ -1,0 +1,118 @@
+<section class="inscription-hero">
+  <div class="inscription-hero__inner">
+
+    <!-- TEXTE GAUCHE -->
+    <div class="inscription-hero__copy">
+      <h1 class="inscription-hero__title">
+        Inscription
+        <span>Employé / Retraité</span>
+      </h1>
+
+      <p class="inscription-hero__lead">
+        Inscrivez-vous au tournoi en quelques étapes. Choisissez un tournoi,
+        complétez vos informations et créez ou rejoignez une équipe.
+      </p>
+    </div>
+
+    <!-- CARTE FORMULAIRE -->
+    <div class="inscription-card">
+      <h2 class="inscription-card__title">Inscription Employé / Retraité</h2>
+      <p class="inscription-card__subtitle">Pour s’inscrire, le tournoi doit être “Ouvert”.</p>
+
+      {{#if message}}
+        <p class="success">{{message}}</p>
+      {{/if}}
+
+      {{#if error}}
+        <p class="error">{{error}}</p>
+      {{/if}}
+
+      <form method="post" action="/inscription" class="form" id="inscriptionForm">
+
+        <div class="inscriptionSteps">
+          <div class="stepTabs">
+            <div class="stepTab isActive" data-step-tab="1">1. Tournoi</div>
+            <div class="stepTab" data-step-tab="2">2. Infos</div>
+            <div class="stepTab" data-step-tab="3">3. Équipe</div>
+          </div>
+
+          <!-- STEP 1 -->
+          <section class="stepPanel" data-step="1">
+            <div class="stepSectionTitle"></div>
+
+            <div class="stepBlock">
+              <label for="tournoi_id">Choix du tournoi :</label>
+              <select id="tournoi_id" name="tournoi_id" required>
+                <option value="">-- Choisir --</option>
+                {{#each tournois}}
+                  <option value="{{this.id}}">{{this.nom}} — {{this.dateTournoi}}</option>
+                {{/each}}
+              </select>
+            </div>
+
+            <div class="stepActions">
+              <button type="button" class="btnNext pushRight" data-next-step="2">Suivant</button>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="stepPanel stepHidden" data-step="2">
+            <div class="stepSectionTitle">Informations personnelles :</div>
+
+            <div class="infosGrid">
+              <input class="full" name="courriel" type="email" placeholder="Courriel" required />
+              <input class="full" name="appellation" placeholder="Appellation (M., Mme...)" required />
+              <input name="prenom" placeholder="Prénom" required />
+              <input name="nom" placeholder="Nom" required />
+              <input class="full" name="adresse" placeholder="Adresse complète" required />
+              <input
+                name="dateNaissance"
+                type="text"
+                placeholder="Date de naissance"
+                onfocus="this.type='date'"
+                onblur="if(!this.value) this.type='text'"
+                required
+              />
+              <input name="telephone" placeholder="Téléphone" required />
+            </div>
+
+            <div class="stepActions">
+              <button type="button" class="btnPrev" data-prev-step="1">Précédent</button>
+              <button type="button" class="btnNext" data-next-step="3">Suivant</button>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="stepPanel stepHidden" data-step="3">
+            <div class="stepSectionTitle"></div>
+
+            <div class="equipeBox">
+              <label for="optionEquipe">Option :</label>
+              <select id="optionEquipe" name="optionEquipe" required>
+                <option value="creer">Créer une équipe</option>
+                <option value="rejoindre">Rejoindre une équipe (code secret)</option>
+                <option value="aucune">S'inscrire sans équipe</option>
+              </select>
+
+              <p id="hintBox" class="equipeHint muted">
+                Une équipe sera créée avec un code secret.
+              </p>
+
+              <input id="nomEquipe" name="nomEquipe" placeholder="Nom équipe (si créer)" />
+              <input id="codeSecret" name="codeSecret" placeholder="Code secret (si rejoindre)" />
+            </div>
+
+            <div class="stepActions">
+              <button type="button" class="btnPrev" data-prev-step="2">Précédent</button>
+              <button type="submit" class="btnSubmit">S'inscrire</button>
+            </div>
+          </section>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script type="module" src="/js/inscription.js"></script>

@@ -1,0 +1,149 @@
+<section class="partenaire-hero">
+  <div class="partenaire-hero__inner">
+
+    <div class="partenaire-hero__copy">
+      <h1 class="partenaire-hero__title">
+        Inscription <span>Partenaire</span>
+      </h1>
+
+      <p class="partenaire-hero__lead">
+        Choisissez un tournoi, complétez vos informations et sélectionnez
+        vos commandites pour participer au tournoi.
+      </p>
+    </div>
+
+    <div class="partenaire-card">
+      <h2 class="partenaire-card__title">Inscription Partenaire Commanditaire</h2>
+      <p class="partenaire-card__subtitle">Choisir une ou plusieurs commandites.</p>
+
+      {{#if message}}<p class="success">{{message}}</p>{{/if}}
+      {{#if error}}<p class="error">{{error}}</p>{{/if}}
+
+      <form method="post" action="/partenaire" class="form partenaire-form" id="partenaireForm" novalidate>
+
+        <div class="steps" role="tablist" aria-label="Étapes inscription partenaire">
+          <button type="button" class="step is-active" data-step="1" role="tab" aria-selected="true">
+            1. Tournoi
+          </button>
+          <button type="button" class="step" data-step="2" role="tab" aria-selected="false">
+            2. Infos
+          </button>
+          <button type="button" class="step" data-step="3" role="tab" aria-selected="false">
+            3. Commandites
+          </button>
+        </div>
+
+        <section class="panel is-active" data-panel="1" role="tabpanel" aria-hidden="false">
+          <div class="field full">
+            <label for="tournoiSelect">Choix du tournoi :</label>
+            <select name="tournoi_id" id="tournoiSelect" required>
+              <option value="">-- Choisir --</option>
+              {{#each tournois}}
+                <option value="{{this.id}}">
+                  {{this.nom}} — {{this.dateTournoi}}
+                </option>
+              {{/each}}
+            </select>
+          </div>
+
+          <div class="actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next>Suivant</button>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="2" role="tabpanel" aria-hidden="true">
+          <div class="partenaire-sectionTitle">Informations partenaire :</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label for="courriel">Courriel</label>
+              <input id="courriel" name="courriel" type="email" placeholder="Courriel" required />
+            </div>
+
+            <div class="field">
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" placeholder="Téléphone" required />
+            </div>
+
+            <div class="field">
+              <label for="appellation">Appellation</label>
+              <input id="appellation" name="appellation" placeholder="Appellation" required />
+            </div>
+
+            <div class="field">
+              <label for="titre">Titre</label>
+              <input id="titre" name="titre" placeholder="Titre (ex: Directeur)" />
+            </div>
+
+            <div class="field">
+              <label for="prenom">Prénom</label>
+              <input id="prenom" name="prenom" placeholder="Prénom" required />
+            </div>
+
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" placeholder="Nom" required />
+            </div>
+
+            <div class="field">
+              <label for="nomEntreprise">Nom de l’entreprise</label>
+              <input id="nomEntreprise" name="nomEntreprise" placeholder="Nom de l’entreprise" required />
+            </div>
+
+            <div class="field">
+              <label for="dateNaissance">Date de naissance</label>
+              <input
+                id="dateNaissance"
+                name="dateNaissance"
+                type="text"
+                placeholder="Date de naissance"
+                onfocus="this.type='date'"
+                onblur="if(!this.value) this.type='text'"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="adresse">Adresse complète</label>
+            <input id="adresse" name="adresse" placeholder="Adresse complète" required />
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" data-prev>Retour</button>
+            <button type="button" class="btn btn-primary" data-next>Suivant</button>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="3" role="tabpanel" aria-hidden="true">
+          <div class="partenaire-sectionTitle">Types de commandites :</div>
+          <p class="muted small">
+            Choisis un tournoi pour charger les commandites disponibles.
+          </p>
+
+          <div id="typesContainer" class="partenaire-dyn"></div>
+
+          <div id="resumeCommandites" class="muted small" style="margin:10px 0 14px;"></div>
+
+          <div id="joueursSection" style="display:none;">
+            <div class="partenaire-sectionTitle">Joueurs à inscrire :</div>
+            <p class="muted small">
+              Le nombre total de joueurs pour un commanditaire ne peut pas dépasser 4.
+            </p>
+            <div id="joueursContainer" class="partenaire-dyn"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" data-prev>Retour</button>
+            <button type="submit" class="btnGreen btnWide">Enregistrer</button>
+          </div>
+        </section>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script type="module" src="/js/partenaire.js"></script>

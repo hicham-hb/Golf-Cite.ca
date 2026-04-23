@@ -1,0 +1,68 @@
+{{#if okCommandite}}
+  {{#if (eq okCommandite "type_created")}}
+    <p id="commanditeOkBox" class="notice notice--success">
+      Type de commandite créé avec succès
+    </p>
+  {{/if}}
+
+  {{#if (eq okCommandite "type_deleted")}}
+    <p id="commanditeOkBox" class="notice notice--danger">
+      Type de commandite supprimé avec succès
+    </p>
+  {{/if}}
+{{/if}}
+
+{{#if errorCommandite}}
+  <p id="commanditeErrorBox" class="notice notice--danger">
+    {{errorCommandite}}
+  </p>
+{{/if}}
+
+<form method="POST" action="/admin/commandites/types" class="form admin-form">
+  <select name="tournoi_id" required>
+    <option value="">-- Choisir un tournoi --</option>
+    {{#each tournois}}
+      <option value="{{this.id}}">
+        {{this.nom}} — {{this.dateTournoi}}
+      </option>
+    {{/each}}
+  </select>
+
+  <input
+    type="text"
+    name="nom"
+    placeholder="Nom de la commandite"
+    required
+  />
+
+  <input
+    type="number"
+    name="prix"
+    placeholder="Montant"
+    min="0"
+    step="0.01"
+    required
+  />
+
+  <input
+    type="number"
+    name="nbPlaces"
+    placeholder="Places incluses"
+    min="0"
+    required
+  />
+
+  <input type="hidden" name="nbEquipes" value="0" />
+
+  <input
+    type="number"
+    name="maxCommandites"
+    placeholder="Limite de commandites"
+    min="0"
+    required
+  />
+
+  <button type="submit" class="btn-success">
+    Ajouter commandite
+  </button>
+</form>

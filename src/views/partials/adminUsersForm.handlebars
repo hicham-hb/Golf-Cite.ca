@@ -1,0 +1,33 @@
+{{#if okAdmin}}
+  {{#if (eq okAdmin "admin_created")}}
+    <p class="notice notice--success">
+      Administrateur ajouté avec succès.
+    </p>
+  {{/if}}
+{{/if}}
+
+{{#if errorAdmin}}
+  <p class="notice notice--danger">
+    {{errorAdmin}}
+  </p>
+{{/if}}
+
+<form method="POST" action="/admin/create-admin" class="form admin-form">
+  <input
+    type="email"
+    name="courriel"
+    placeholder="Courriel admin"
+    required
+  />
+
+  <input
+    type="password"
+    name="motdepasse"
+    placeholder="Mot de passe"
+    required
+  />
+
+  <button type="submit" class="btn-success">
+    Ajouter admin
+  </button>
+</form>

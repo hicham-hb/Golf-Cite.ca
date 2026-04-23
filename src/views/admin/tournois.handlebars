@@ -1,0 +1,134 @@
+<section class="tournoi-form-wrapper">
+  <div class="admin-card tournoi-form-card">
+    <div class="section-header">
+      <div>
+        <h2>{{#if tournoiEdit}}Modifier un tournoi{{else}}Créer un tournoi{{/if}}</h2>
+        <p>
+          {{#if tournoiEdit}}
+            Mettez à jour les informations du tournoi.
+          {{else}}
+            Ajoutez un nouveau tournoi à la plateforme.
+          {{/if}}
+        </p>
+      </div>
+    </div>
+
+    {{#if okTournoi}}
+      {{#if (eq okTournoi "tournoi_created")}}
+        <p class="notice notice--success">Tournoi créé avec succès</p>
+      {{/if}}
+
+      {{#if (eq okTournoi "tournoi_updated")}}
+        <p class="notice notice--success">Tournoi modifié avec succès</p>
+      {{/if}}
+
+      {{#if (eq okTournoi "tournoi_opened")}}
+        <p class="notice notice--success">Inscriptions ouvertes</p>
+      {{/if}}
+
+      {{#if (eq okTournoi "tournoi_closed")}}
+        <p class="notice notice--danger">Inscriptions fermées</p>
+      {{/if}}
+
+      {{#if (eq okTournoi "tournoi_deleted")}}
+        <p class="notice notice--danger">Tournoi supprimé avec succès</p>
+      {{/if}}
+    {{/if}}
+
+    {{#if errorTournoi}}
+      <p class="notice notice--danger">{{errorTournoi}}</p>
+    {{/if}}
+
+    <form
+      method="POST"
+      action="{{#if tournoiEdit}}/admin/tournois/{{tournoiEdit.id}}/update{{else}}/admin/tournois{{/if}}"
+      class="form"
+    >
+      <input
+        name="nom"
+        placeholder="Nom du tournoi"
+        value="{{#if tournoiEdit}}{{tournoiEdit.nom}}{{/if}}"
+        required
+      />
+
+      <input
+        name="dateTournoi"
+        type="date"
+        value="{{#if tournoiEdit}}{{tournoiEdit.dateTournoi}}{{/if}}"
+        required
+      />
+
+      <input
+        name="maxEquipesEmployes"
+        type="number"
+        placeholder="Nombre max d’équipes (0 = illimité)"
+        min="0"
+        value="{{#if tournoiEdit}}{{tournoiEdit.maxEquipesEmployes}}{{else}}0{{/if}}"
+        required
+      />
+
+      <div class="tournoi-form-actions">
+        <button type="submit" class="btn-success">
+          {{#if tournoiEdit}}Enregistrer{{else}}Créer le tournoi{{/if}}
+        </button>
+
+        {{#if tournoiEdit}}
+          <a href="/admin/tournois" class="btn-ghost-link">Annuler</a>
+        {{/if}}
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="tournois-section admin-tournois-page">
+  <h2 class="tournois-title">Tournois disponibles</h2>
+
+  <section class="grid">
+    {{#each tournois}}
+      <article class="tournoi-admin-card {{#if this.inscriptionsOuvertes}}tournoi-admin-card--open{{else}}tournoi-admin-card--closed{{/if}}">
+        <h3 class="tournoi-admin-card__title">{{this.nom}}</h3>
+
+        <p class="tournoi-admin-card__date">
+          <strong>Date :</strong> {{this.dateTournoi}}
+        </p>
+
+        <div class="tournoi-admin-card__statusbar">
+          <span><strong>Inscriptions :</strong></span>
+          {{#if this.inscriptionsOuvertes}}
+            <span class="status-pill status-pill--open">Ouvertes</span>
+          {{else}}
+            <span class="status-pill status-pill--closed">Fermées</span>
+          {{/if}}
+        </div>
+
+        <p class="tournoi-admin-card__teams">
+          <strong>Équipes permises :</strong> {{this.maxEquipesEmployes}}
+        </p>
+
+        <div class="tournoi-admin-card__actions">
+          <form method="POST" action="/admin/tournois/{{this.id}}/open" class="inline">
+            <button type="submit" class="btnSmall">Ouvrir</button>
+          </form>
+
+          <form method="POST" action="/admin/tournois/{{this.id}}/close" class="inline">
+            <button type="submit" class="btnSmall">Fermer</button>
+          </form>
+
+          <a href="/admin/tournois?edit={{this.id}}" class="btnSmall btnSmall--link">
+            Modifier
+          </a>
+
+          <form method="POST" action="/admin/tournois/{{this.id}}/delete" class="inline">
+            <button
+              type="submit"
+              class="btn-danger btn-small"
+              onclick="return confirm('Supprimer ce tournoi ?');"
+            >
+              Supprimer
+            </button>
+          </form>
+        </div>
+      </article>
+    {{/each}}
+  </section>
+</section>

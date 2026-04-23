@@ -1,0 +1,21 @@
+<div class="admin-users-list">
+  {{#each utilisateurs}}
+    <div class="admin-user-item">
+      <div class="admin-user-item__row">
+        <span class="admin-user-item__label">Rôle</span>
+        <span class="admin-user-item__value">{{this.role}}</span>
+      </div>
+
+      <div class="admin-user-item__row">
+        <span class="admin-user-item__label">Courriel</span>
+        <span class="admin-user-item__value">{{this.courriel}}</span>
+      </div>
+
+      <form method="POST" action="/admin/delete/{{this.id}}" class="admin-user-item__actions">
+        <button type="submit" class="btn-danger btn-small">
+          Supprimer
+        </button>
+      </form>
+    </div>
+  {{/each}}
+</div>

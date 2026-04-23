@@ -1,0 +1,142 @@
+<h3>Gestion des équipes</h3>
+
+{{#if okEquipe}}
+  {{#if (eq okEquipe "empty_team_deleted")}}
+    <p class="notice notice--danger">
+      Équipe vide supprimée avec succès
+    </p>
+  {{/if}}
+
+  {{#if (eq okEquipe "team_member_removed")}}
+    <p class="notice notice--danger">
+      Joueur retiré de l’équipe
+    </p>
+  {{/if}}
+
+  {{#if (eq okEquipe "team_member_moved")}}
+    <p class="notice notice--success">
+      Joueur déplacé avec succès
+    </p>
+  {{/if}}
+{{/if}}
+
+{{#if errorMoveEquipe}}
+  <p class="notice notice--danger">{{errorMoveEquipe}}</p>
+{{else if errorDeleteEquipe}}
+  <p class="notice notice--danger">{{errorDeleteEquipe}}</p>
+{{/if}}
+
+<div class="equipes-list">
+  {{#each equipes}}
+    <div class="equipe-item">
+      <div class="equipe-item__row">
+        <span class="equipe-item__label">Tournoi</span>
+        <span class="equipe-item__value">{{this.tournoiNom}}</span>
+      </div>
+
+      <div class="equipe-item__row">
+        <span class="equipe-item__label">Nom de l’équipe</span>
+        <span class="equipe-item__value">{{this.nom}}</span>
+      </div>
+
+      <div class="equipe-item__row">
+        <span class="equipe-item__label">Code d’accès</span>
+        <span class="equipe-item__value">{{this.codeSecret}}</span>
+      </div>
+
+      <div class="equipe-item__row">
+        <span class="equipe-item__label">Type</span>
+        <span class="equipe-item__value">
+          {{#if this.reservee}}Admin{{else}}Utilisateur{{/if}}
+        </span>
+      </div>
+
+      <div class="equipe-item__row">
+        <span class="equipe-item__label">Joueurs</span>
+        <span class="equipe-item__value">{{this.nbMembres}} / 4</span>
+      </div>
+
+      <div class="equipe-item__actions">
+        <form method="GET" action="/admin/equipes">
+          <input type="hidden" name="equipe" value="{{this.id}}" />
+          <button type="submit" class="btnSmall">
+            Voir membres
+          </button>
+        </form>
+
+        {{#if this.estVide}}
+          <form method="POST" action="/admin/equipes/{{this.id}}/delete">
+            <button type="submit" class="btn-danger btn-small">
+              Supprimer
+            </button>
+          </form>
+        {{/if}}
+      </div>
+    </div>
+  {{/each}}
+</div>
+
+{{#if selectedEquipe}}
+  <div class="teamMembersCard">
+    <h4>Membres de l’équipe : {{selectedEquipe.nom}}</h4>
+    <p class="small muted">
+      Tournoi : {{selectedEquipe.tournoiNom}}
+    </p>
+
+    {{#if equipeMembers.length}}
+      <div class="equipe-members-list">
+        {{#each equipeMembers}}
+          <div class="equipe-member-item">
+            <div class="equipe-item__row">
+              <span class="equipe-item__label">Nom complet</span>
+              <span class="equipe-item__value">{{this.prenom}} {{this.nom}}</span>
+            </div>
+
+            <div class="equipe-item__row">
+              <span class="equipe-item__label">Courriel</span>
+              <span class="equipe-item__value">{{this.courriel}}</span>
+            </div>
+
+            <div class="equipe-item__row">
+              <span class="equipe-item__label">Téléphone</span>
+              <span class="equipe-item__value">{{this.telephone}}</span>
+            </div>
+
+            <div class="equipe-member-item__actions">
+              <form
+                method="POST"
+                action="/admin/equipes/{{../selectedEquipe.id}}/members/{{this.id}}/remove"
+              >
+                <button type="submit" class="btn-danger btn-small">
+                  Retirer
+                </button>
+              </form>
+
+              <form
+                method="POST"
+                action="/admin/equipes/{{../selectedEquipe.id}}/members/{{this.id}}/move"
+              >
+                <select name="targetEquipeId" required>
+                  <option value="">Déplacer vers...</option>
+                  {{#each ../moveTargets}}
+                    <option value="{{this.id}}">
+                      {{this.nom}} ({{this.nbMembres}}/4)
+                    </option>
+                  {{/each}}
+                </select>
+
+                <button type="submit" class="btnSmall">
+                  Déplacer
+                </button>
+              </form>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="notice notice--info">
+        Aucun joueur dans cette équipe pour le moment.
+      </p>
+    {{/if}}
+  </div>
+{{/if}}

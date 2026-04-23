@@ -1,0 +1,132 @@
+<h3>Gestion des commanditaires inscrits</h3>
+
+{{#if okPartenaire}}
+  {{#if (eq okPartenaire "deleted")}}
+    <p class="notice notice--danger">
+      Commanditaire supprimé avec succès
+    </p>
+  {{/if}}
+{{/if}}
+
+{{#if errorPartenaire}}
+  <p class="notice notice--danger">
+    {{errorPartenaire}}
+  </p>
+{{/if}}
+
+<div class="admin-partenaires-list">
+  {{#each partenairesAdmin}}
+    <div class="admin-partenaire-item">
+      <div class="admin-partenaire-item__row">
+        <span class="admin-partenaire-item__label">Commanditaire</span>
+        <span class="admin-partenaire-item__value">{{this.prenom}} {{this.nom}}</span>
+      </div>
+
+      <div class="admin-partenaire-item__row">
+        <span class="admin-partenaire-item__label">Entreprise</span>
+        <span class="admin-partenaire-item__value">{{this.nomEntreprise}}</span>
+      </div>
+
+      <div class="admin-partenaire-item__row">
+        <span class="admin-partenaire-item__label">Courriel</span>
+        <span class="admin-partenaire-item__value">{{this.courriel}}</span>
+      </div>
+
+      <div class="admin-partenaire-item__row">
+        <span class="admin-partenaire-item__label">Téléphone</span>
+        <span class="admin-partenaire-item__value">{{this.telephone}}</span>
+      </div>
+
+      <div class="admin-partenaire-item__actions">
+        <form method="GET" action="/admin/partenaires">
+          <input type="hidden" name="partenaire" value="{{this.id}}" />
+          <button type="submit" class="btnSmall">Voir détails</button>
+        </form>
+
+        <form method="POST" action="/admin/partenaires/delete/{{this.id}}">
+          <button
+            type="submit"
+            class="btn-danger btn-small"
+            onclick="return confirm('Supprimer ce commanditaire ?');"
+          >
+            Supprimer
+          </button>
+        </form>
+      </div>
+    </div>
+  {{/each}}
+</div>
+
+{{#if selectedPartenaire}}
+  <div class="teamMembersCard" style="margin-top:20px;">
+    <h4>
+      Détails du commanditaire : {{selectedPartenaire.prenom}} {{selectedPartenaire.nom}}
+    </h4>
+    <p class="small muted">
+      Entreprise : {{selectedPartenaire.nomEntreprise}}
+    </p>
+
+    <form method="GET" action="/admin/partenaires">
+      <button type="submit" class="btnSmall" style="margin-bottom:10px;">Fermer</button>
+    </form>
+
+    <h5 style="margin-top:16px;">Commandites choisies</h5>
+    <div class="admin-partenaires-details-list">
+      {{#each partenaireCommandites}}
+        <div class="admin-partenaire-detail-item">
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Tournoi</span>
+            <span class="admin-partenaire-item__value">{{this.tournoiNom}} — {{this.dateTournoi}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Commandite</span>
+            <span class="admin-partenaire-item__value">{{this.commanditeNom}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Montant</span>
+            <span class="admin-partenaire-item__value">{{this.prix}} $</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Places</span>
+            <span class="admin-partenaire-item__value">{{this.nbPlaces}}</span>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    <h5 style="margin-top:16px;">Joueurs liés aux commandites</h5>
+    <div class="admin-partenaires-details-list">
+      {{#each partenaireJoueurs}}
+        <div class="admin-partenaire-detail-item">
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Prénom</span>
+            <span class="admin-partenaire-item__value">{{this.prenom}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Nom</span>
+            <span class="admin-partenaire-item__value">{{this.nom}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Téléphone</span>
+            <span class="admin-partenaire-item__value">{{this.telephone}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Courriel pro</span>
+            <span class="admin-partenaire-item__value">{{this.courrielPro}}</span>
+          </div>
+
+          <div class="admin-partenaire-item__row">
+            <span class="admin-partenaire-item__label">Commandite</span>
+            <span class="admin-partenaire-item__value">{{this.commanditeNom}}</span>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  </div>
+{{/if}}

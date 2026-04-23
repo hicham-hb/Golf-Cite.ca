@@ -1,0 +1,31 @@
+<section class="admin-page">
+  <div class="admin-grid admin-grid--2 admin-grid--stack-mobile">
+
+    <div class="admin-card">
+      <div class="section-header">
+        <div>
+          <h2>Ajouter un administrateur</h2>
+          <p>Créez un nouveau compte administrateur.</p>
+        </div>
+      </div>
+
+      <div class="admin-form-box">
+        {{> adminUsersForm}}
+      </div>
+    </div>
+
+    <div class="admin-card admin-card--table">
+      <div class="section-header">
+        <div>
+          <h2>Liste des administrateurs</h2>
+          <p>Consultez et supprimez les comptes existants.</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        {{> adminUsersTable}}
+      </div>
+    </div>
+
+  </div>
+</section>

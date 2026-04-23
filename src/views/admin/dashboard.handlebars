@@ -1,0 +1,71 @@
+<section class="stats-grid">
+  <article class="stat-card stat-card--tournois">
+    <div class="stat-card__label">Tournois</div>
+    <div class="stat-card__value">{{nbTournois}}</div>
+    <div class="stat-card__hint">Tournois enregistrés</div>
+  </article>
+
+  <article class="stat-card stat-card--equipes">
+    <div class="stat-card__label">Équipes</div>
+    <div class="stat-card__value">{{nbEquipes}}</div>
+    <div class="stat-card__hint">Équipes créées</div>
+  </article>
+
+  <article class="stat-card stat-card--commandites">
+    <div class="stat-card__label">Commandites</div>
+    <div class="stat-card__value">{{nbCommandites}}</div>
+    <div class="stat-card__hint">Types configurés</div>
+  </article>
+
+  <article class="stat-card stat-card--partenaires">
+    <div class="stat-card__label">Commanditaires</div>
+    <div class="stat-card__value">{{nbPartenaires}}</div>
+    <div class="stat-card__hint">Inscriptions reçues</div>
+  </article>
+</section>
+
+<section class="admin-section">
+  <div class="section-header">
+    <div>
+      <h2>Actions rapides</h2>
+      <p>Accédez rapidement aux principales opérations.</p>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <a href="/admin/tournois" class="quick-card quick-card--tournois">
+      <div>
+        <h3>Gérer les tournois</h3>
+        <p>Ajouter, modifier, ouvrir, fermer ou supprimer des tournois.</p>
+      </div>
+    </a>
+
+    <a href="/admin/administrateurs" class="quick-card quick-card--admins">
+      <div>
+        <h3>Gérer les administrateurs</h3>
+        <p>Ajouter ou supprimer des comptes administrateurs.</p>
+      </div>
+    </a>
+
+    <a href="/admin/equipes" class="quick-card quick-card--equipes">
+      <div>
+        <h3>Gérer les équipes</h3>
+        <p>Créer des équipes réservées et consulter les membres.</p>
+      </div>
+    </a>
+
+    <a href="/admin/commandites" class="quick-card quick-card--commandites">
+      <div>
+        <h3>Gérer les commandites</h3>
+        <p>Configurer les types de commandites et les limites.</p>
+      </div>
+    </a>
+
+    <a href="/admin/partenaires" class="quick-card quick-card--partenaires">
+      <div>
+        <h3>Gérer les commanditaires</h3>
+        <p>Consulter les partenaires inscrits au tournoi.</p>
+      </div>
+    </a>
+  </div>
+</section>

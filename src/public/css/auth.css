@@ -1,0 +1,110 @@
+
+.authHero{
+  flex: 1; 
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+
+  padding: 70px 20px;
+
+  padding-top: 100px;
+  background: linear-gradient(90deg, #143d22, #1f5a33);
+}
+.authHero__inner{
+  width: min(1200px, 92%);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* Texte à gauche */
+.authHero__copy{
+  flex: 1;
+  min-width: 280px;
+}
+
+.authHero__title{
+  margin: 0 0 14px;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.05;
+  font-size: clamp(42px, 5vw, 72px);
+}
+
+.authHero__title span{
+  display: inline-block;
+  font-style: italic;
+  color: #cfe8a8; 
+  font-weight: 800;
+}
+
+.authHero__lead{
+  margin: 0;
+  max-width: 520px;
+  color: rgba(255,255,255,.92);
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* Carte login */
+.authHero__card{
+  width: min(460px, 100%);
+  background: rgba(255,255,255,.95);
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+
+.authForm input{
+  width: 100%;
+}
+
+/* Message erreur */
+.authMsg{
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+/* Bouton vert */
+.btnGreen{
+  background: #0b7a28 !important;
+  border: 1px solid #0b7a28 !important;
+  color: #fff !important;
+  font-weight: 800;
+}
+.btnGreen:hover{ opacity: .92; }
+
+.btnWide{ width: 100%; }
+
+/* Hint */
+.authHint{
+  margin: 12px 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: #2b2b2b;
+  opacity: .85;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .authHero{
+    padding: 50px 16px;
+  }
+
+  .authHero__inner{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .authHero__card{
+    margin: 0 auto;
+  }
+
+  .authHero__title{
+    font-size: clamp(34px, 7vw, 54px);
+  }
+}

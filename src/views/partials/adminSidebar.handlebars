@@ -1,0 +1,54 @@
+<div class="admin-sidebar">
+  <div class="admin-sidebar__brand">
+    
+    <div class="admin-logo"><img class="admin-logo" src="/images/logo-gf.png" alt="logo"></div>
+    <div>
+      <h2>Tournoi Golf</h2>
+      <p>Administration</p>
+    </div>
+  </div>
+
+  <nav class="admin-nav">
+    <a href="/admin/dashboard" class="admin-nav__link {{#if isDashboard}}active{{/if}}">
+      <span></span>
+      <span>Tableau de bord</span>
+    </a>
+
+    <a href="/admin/tournois" class="admin-nav__link {{#if isTournois}}active{{/if}}">
+      <span></span>
+      <span>Tournois</span>
+    </a>
+
+    <a href="/admin/administrateurs" class="admin-nav__link {{#if isAdmins}}active{{/if}}">
+      <span></span>
+      <span>Administrateurs</span>
+    </a>
+
+    <a href="/admin/equipes" class="admin-nav__link {{#if isEquipes}}active{{/if}}">
+      <span></span>
+      <span>Équipes</span>
+    </a>
+
+    <a href="/admin/commandites" class="admin-nav__link {{#if isCommandites}}active{{/if}}">
+      <span></span>
+      <span>Commandites</span>
+    </a>
+
+    <a href="/admin/partenaires" class="admin-nav__link {{#if isPartenaires}}active{{/if}}">
+      <span></span>
+      <span>Commanditaires</span>
+    </a>
+
+    <a href="/" class="admin-nav__link">
+      <span></span>
+      <span>Retour au site</span>
+    </a>
+
+    <form method="POST" action="/auth/logout" class="admin-logout-form">
+      <button type="submit" class="admin-nav__link admin-nav__link--button admin-nav__link--danger">
+        <span></span>
+        <span>Déconnexion</span>
+      </button>
+    </form>
+  </nav>
+</div>

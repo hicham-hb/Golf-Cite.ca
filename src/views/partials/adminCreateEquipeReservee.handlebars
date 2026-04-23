@@ -1,0 +1,46 @@
+<h3>Créer une équipe réservée</h3>
+
+{{#if okEquipe}}
+  {{#if (eq okEquipe "reserved_team_created")}}
+    <p class="notice notice--success">
+      Équipe réservée créée avec succès
+    </p>
+  {{/if}}
+{{/if}}
+
+{{#if errorCreateEquipe}}
+  <p class="notice notice--danger">
+    {{errorCreateEquipe}}
+  </p>
+{{/if}}
+
+<div class="admin-form-box">
+  <form method="POST" action="/admin/equipes/reservees" class="form admin-form">
+    <select name="tournoi_id" required>
+      <option value="">-- Choisir un tournoi --</option>
+
+      {{#each tournoisDisponiblesReservees}}
+        <option value="{{this.id}}">
+          {{this.nom}} — {{this.dateTournoi}}
+        </option>
+      {{/each}}
+    </select>
+
+    <input
+      type="text"
+      name="nom"
+      placeholder="Nom de l’équipe réservée"
+      required
+    />
+
+    <input
+      type="text"
+      name="codeSecret"
+      placeholder="Code secret (laisser vide pour auto)"
+    />
+
+    <button type="submit" class="btn-success">
+      Créer équipe réservée
+    </button>
+  </form>
+</div>

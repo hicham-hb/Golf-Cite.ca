@@ -1,0 +1,27 @@
+<section class="admin-page">
+  <div class="admin-grid admin-grid--2 admin-grid--stack-mobile">
+    <div class="admin-card">
+      <div class="section-header">
+        <div>
+          <h2>Ajouter une commandite</h2>
+          <p>Créez un nouveau type de commandite pour un tournoi.</p>
+        </div>
+      </div>
+
+      <div class="admin-form-box">
+        {{> adminCommanditesForm}}
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="section-header">
+        <div>
+          <h2>Liste des commandites</h2>
+          <p>Consultez et supprimez les commandites existantes.</p>
+        </div>
+      </div>
+
+      {{> adminCommanditesTable}}
+    </div>
+  </div>
+</section>
